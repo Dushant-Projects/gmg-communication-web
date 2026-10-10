@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
+      // Images uploaded from the mobile app (Supabase Storage: product photos, brand logos, banners, payment proofs)
+      { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
+
       { protocol: "https", hostname: "placehold.co" }, // demo placeholders, remove later
     ],
   },
