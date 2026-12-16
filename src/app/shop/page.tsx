@@ -5,7 +5,11 @@ import { PRODUCT_CARD_SELECT, toCard } from "@/features/catalog/queries";
 import { ProductCard } from "@/features/catalog/components/product-card";
 import { SortSelect } from "./sort-select";
 
-export const metadata: Metadata = { title: "Shop Smartphones & Accessories" };
+export const metadata: Metadata = {
+  title: "Shop Smartphones & Accessories Online in Pakistan",
+  description: "Browse smartphones and mobile accessories at GMG Store Pakistan. Compare brands, prices and product features, then shop online.",
+  alternates: { canonical: "/shop" },
+};
 
 type SP = Record<string, string | string[] | undefined>;
 const list = (v: string | string[] | undefined) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
