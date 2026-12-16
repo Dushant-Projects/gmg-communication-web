@@ -18,10 +18,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq("slug", slug).eq("is_active", true).maybeSingle();
 
   if (!p) return { title: "Product not found" };
-  const title = `${p.name} — Buy Online`;
-  const description = (p.description ?? `Buy ${p.name} online.`).slice(0, 160);
+  const title = `${p.name} Price in Pakistan | Buy Online`;
+  const description = (p.description ?? `Explore ${p.name} at GMG Store Pakistan. Check product details, price and availability and order online.`).replace(/\\s+/g, " ").slice(0, 160);
   const img = primaryImage(p.product_images);
-  return { title, description, openGraph: { title, description, images: img ? [img] : [] } };
+  const url = `/product/${encodeURIComponent(slug)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      images: img ? [{ url: img, alt: p.name }] : [],
+    },
+    twitter: { card: "summary_large_image", title, description, images: img ? [img] : [] },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -61,18 +74,29 @@ export default async function ProductPage({ params }: Props) {
     description: p.description ?? undefined,
     brand: brand ? { "@type": "Brand", name: brand.name } : undefined,
     sku: p.sku ?? undefined,
+    url: `https://gmg-communication.vercel.app/product/${encodeURIComponent(slug)}`,
     offers: {
       "@type": "Offer",
+      url: `https://gmg-communication.vercel.app/product/${encodeURIComponent(slug)}`,
       priceCurrency: "PKR",
       price: Number(p.sale_price ?? p.price),
-      priceValidUntil: p.sale_price != null && p.sale_ends_at && new Date(p.sale_ends_at).getTime() > Date.now() ? p.sale_ends_at : undefined,
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
     },
+    ...(Number(p.rating_count) > 0 && Number(p.rating_avg) > 0 ? {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: Number(p.rating_avg),
+        reviewCount: Number(p.rating_count),
+        bestRating: 5,
+        worstRating: 1,
+      },
+    } : {}),
   };
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <nav className="mb-6 text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/shop" className="hover:text-ink">Shop</Link>
