@@ -16,6 +16,7 @@ const LINKS = [
   ["/admin/coupons", "Coupons", true],
   ["/admin/reviews", "Reviews", true],
   ["/admin/customers", "Customers", true],
+  ["/admin/admins", "Admins", true],
 ] as const;
 
 export function AdminNav() {
