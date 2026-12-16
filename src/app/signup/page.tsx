@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { AuthForm } from "@/features/auth/components/auth-form";
 import { safeNext } from "@/lib/utils";
+
+export const metadata: Metadata = { title: "Create an Account", robots: { index: false, follow: true } };
 
 export default async function Page({
   searchParams,

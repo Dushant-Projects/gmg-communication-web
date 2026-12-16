@@ -8,6 +8,7 @@ import { ProductTabs } from "@/features/catalog/components/product-tabs";
 import { BrandMarquee } from "@/components/brand-marquee";
 
 type Props = { params: Promise<{ slug: string }> };
+const SITE_URL = "https://gmg-communication.vercel.app";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -17,9 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .select("name,description,product_images(url,is_primary,sort_order)")
     .eq("slug", slug).eq("is_active", true).maybeSingle();
 
-  if (!p) return { title: "Product not found" };
+  if (!p) return { title: "Product not found", robots: { index: false, follow: true } };
   const title = `${p.name} Price in Pakistan | Buy Online`;
-  const description = (p.description ?? `Explore ${p.name} at GMG Store Pakistan. Check product details, price and availability and order online.`).replace(/\s+/g, " ").trim().slice(0, 160);
+  const description = (p.description?.trim() || `Explore ${p.name} at GMG Store Pakistan. Check product details, price and availability and order online.`).replace(/\s+/g, " ").slice(0, 160);
   const img = primaryImage(p.product_images);
   const url = `/product/${encodeURIComponent(slug)}`;
   return {
@@ -74,10 +75,10 @@ export default async function ProductPage({ params }: Props) {
     description: p.description ?? undefined,
     brand: brand ? { "@type": "Brand", name: brand.name } : undefined,
     sku: p.sku ?? undefined,
-    url: `https://gmg-communication.vercel.app/product/${encodeURIComponent(slug)}`,
+    url: `${SITE_URL}/product/${encodeURIComponent(slug)}`,
     offers: {
       "@type": "Offer",
-      url: `https://gmg-communication.vercel.app/product/${encodeURIComponent(slug)}`,
+      url: `${SITE_URL}/product/${encodeURIComponent(slug)}`,
       priceCurrency: "PKR",
       price: Number(p.sale_price ?? p.price),
       availability: p.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
@@ -93,14 +94,26 @@ export default async function ProductPage({ params }: Props) {
       },
     } : {}),
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE_URL}/shop` },
+      ...(category ? [{ "@type": "ListItem", position: 3, name: category.name, item: `${SITE_URL}/shop?category=${encodeURIComponent(category.slug)}` }] : []),
+      { "@type": "ListItem", position: category ? 4 : 3, name: p.name, item: `${SITE_URL}/product/${encodeURIComponent(slug)}` },
+    ],
+  };
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }} />
 
       <nav className="mb-6 text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link> / <Link href="/shop" className="hover:text-ink">Shop</Link>
         {category && <> / <Link href={`/shop?category=${category.slug}`} className="hover:text-ink">{category.name}</Link></>}
+        <> / <span aria-current="page">{p.name}</span></>
       </nav>
 
       <ProductInteractive

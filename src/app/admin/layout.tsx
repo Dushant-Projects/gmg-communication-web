@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { AdminNav } from "@/features/admin/admin-nav";
+
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin(); // redirects non-admins; RLS still protects the data itself

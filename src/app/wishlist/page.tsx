@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { one, PRODUCT_CARD_SELECT, toCard } from "@/features/catalog/queries";
 import { ProductCard } from "@/features/catalog/components/product-card";
 
-export const metadata: Metadata = { title: "Wishlist" };
+export const metadata: Metadata = { title: "Wishlist", robots: { index: false, follow: true } };
 
 export default async function WishlistPage() {
   const supabase = await createClient();

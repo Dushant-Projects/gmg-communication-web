@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { SimpleForm } from "@/features/auth/components/simple-form";
 import { requestPasswordReset } from "@/features/auth/actions";
+
+export const metadata: Metadata = { title: "Reset Password", robots: { index: false, follow: true } };
 
 export default function Page() {
   return (

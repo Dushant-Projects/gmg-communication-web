@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { CheckoutForm } from "@/features/checkout/checkout-form";
 
-export const metadata: Metadata = { title: "Checkout" };
+export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: true } };
 
 export default async function CheckoutPage() {
   const supabase = await createClient();

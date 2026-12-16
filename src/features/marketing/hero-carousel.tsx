@@ -23,8 +23,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     return (
       <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pt-8 md:grid-cols-2 md:pt-14">
         <div>
-          <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Upgrade your world.</h1>
-          <p className="mt-5 max-w-md text-lg text-muted">Discover the latest smartphones at competitive prices.</p>
+          <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">Buy Smartphones &amp; Accessories Online in Pakistan</h1>
+          <p className="mt-5 max-w-md text-lg text-muted">Upgrade your world with the latest smartphones and mobile accessories at GMG Store.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/shop?category=smartphones" className="rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-white hover:opacity-90">Shop Smartphones</Link>
             <Link href="/shop?deals=1" className="rounded-full border border-ink px-7 py-3.5 text-sm font-bold hover:bg-ink hover:text-white">Explore Deals</Link>
@@ -46,7 +46,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 md:grid-cols-2 md:py-20">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-white/60">Featured</p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{s.name}</h1>
+          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">Buy Smartphones &amp; Accessories Online in Pakistan</h1>
+          <p className="mt-3 text-lg font-semibold text-white/75">Featured: {s.name}</p>
           <div className="mt-5 flex items-baseline gap-3">
             <span className="text-2xl font-extrabold">{formatPrice(s.salePrice ?? s.price)}</span>
             {s.salePrice != null && <span className="text-base text-white/50 line-through">{formatPrice(s.price)}</span>}

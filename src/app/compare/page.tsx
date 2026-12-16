@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/utils";
 import { one, primaryImage } from "@/features/catalog/queries";
 import { Stars } from "@/features/catalog/components/stars";
 
-export const metadata: Metadata = { title: "Compare Products" };
+export const metadata: Metadata = { title: "Compare Products", robots: { index: false, follow: true } };
 
 export default async function ComparePage({ searchParams }: { searchParams: Promise<{ ids?: string }> }) {
   const { ids } = await searchParams;

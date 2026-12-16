@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { BrandMarquee } from "@/components/brand-marquee";
 
 export const metadata: Metadata = {
-  title: "Brands | GMG Store",
+  title: "Smartphone Brands",
   description:
     "Explore Apple, Samsung, Google Pixel, OnePlus and other smartphone and accessory brands available at GMG Store Pakistan.",
   alternates: { canonical: "/brands" },

@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { SimpleForm } from "@/features/auth/components/simple-form";
 import { updatePassword } from "@/features/auth/actions";
+
+export const metadata: Metadata = { title: "Choose a New Password", robots: { index: false, follow: true } };
 
 export default function Page() {
   return (

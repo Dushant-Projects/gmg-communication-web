@@ -10,7 +10,7 @@ import { ReviewForm } from "@/features/orders/review-form";
 import { PaymentInstructions } from "@/features/orders/payment-instructions";
 import { PaymentProofUpload } from "@/features/orders/payment-proof-upload";
 
-export const metadata: Metadata = { title: "Order details" };
+export const metadata: Metadata = { title: "Order details", robots: { index: false, follow: true } };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PAYMENT_TEXT: Record<string, string> = { unpaid: "Unpaid", paid: "Paid", refunded: "Refunded" };
