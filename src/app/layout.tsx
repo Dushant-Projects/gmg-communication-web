@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   description:
     "Shop smartphones and mobile accessories online at GMG Store Pakistan. Explore Apple, Samsung, Google Pixel, OnePlus and more, compare products and order online.",
   applicationName: "GMG Store",
+  verification: {
+    google: "szYeFUAoKFMhCpkXTJRVlPFU5M4QE3XdHw1U6Vv2tEU",
+  },
   alternates: { canonical: "/" },
   robots: {
     index: true,
