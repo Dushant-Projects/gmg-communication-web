@@ -5,18 +5,11 @@ const SITE_URL = "https://gmg-communication.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient();
-  const [{ data: products }, { data: brands }] = await Promise.all([
-    supabase
-      .from("products")
-      .select("slug,updated_at,created_at")
-      .eq("is_active", true)
-      .order("updated_at", { ascending: false }),
-    supabase
-      .from("brands")
-      .select("slug")
-      .eq("is_active", true)
-      .order("name"),
-  ]);
+  const { data: products } = await supabase
+    .from("products")
+    .select("slug,updated_at,created_at")
+    .eq("is_active", true)
+    .order("updated_at", { ascending: false });
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: SITE_URL, changeFrequency: "daily", priority: 1 },
@@ -36,12 +29,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const brandRoutes: MetadataRoute.Sitemap = (brands ?? []).map((brand) => ({
-    // Brand filters are query parameters on /shop, so avoid creating duplicate indexable URLs.
-    url: `${SITE_URL}/brands`,
-    changeFrequency: "weekly",
-    priority: 0.5,
-  }));
-
-  return [...staticRoutes, ...productRoutes, ...brandRoutes.filter((_, index) => index === 0)];
+  return [...staticRoutes, ...productRoutes];
 }
