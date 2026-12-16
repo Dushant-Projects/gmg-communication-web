@@ -10,7 +10,6 @@ const SITE_URL = "https://gmg-communication.vercel.app";
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
-<<<<<<< HEAD
   metadataBase: new URL(SITE_URL),
   title: {
     default: "GMG Store | Buy Smartphones & Accessories Online in Pakistan",
@@ -39,6 +38,9 @@ export const metadata: Metadata = {
     title: "GMG Store | Smartphones & Accessories in Pakistan",
     description: "Shop smartphones and mobile accessories online at GMG Store Pakistan.",
   },
+  verification: {
+    google: "szYeFUAoKFMhCpkXTJRVlPFU5M4QE3XdHw1U6Vv2tEU",
+  },
 };
 
 const websiteJsonLd = {
@@ -59,13 +61,6 @@ const websiteJsonLd = {
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
-=======
-  title: { default: "GMG Store — Smartphones & Accessories", template: "%s | GMG Store" },
-  description: "Shop the latest smartphones and accessories at competitive prices.",
-  verification: {
-    google: "szYeFUAoKFMhCpkXTJRVlPFU5M4QE3XdHw1U6Vv2tEU",
-  },
->>>>>>> 2f4f861 (Update contact details)
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

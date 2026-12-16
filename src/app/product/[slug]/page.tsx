@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!p) return { title: "Product not found" };
   const title = `${p.name} Price in Pakistan | Buy Online`;
-  const description = (p.description ?? `Explore ${p.name} at GMG Store Pakistan. Check product details, price and availability and order online.`).replace(/\\s+/g, " ").slice(0, 160);
+  const description = (p.description ?? `Explore ${p.name} at GMG Store Pakistan. Check product details, price and availability and order online.`).replace(/\s+/g, " ").trim().slice(0, 160);
   const img = primaryImage(p.product_images);
   const url = `/product/${encodeURIComponent(slug)}`;
   return {
