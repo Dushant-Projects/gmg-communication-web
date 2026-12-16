@@ -19,7 +19,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  return { title: PAGES[slug]?.title ?? "Not found" };
+  const page = PAGES[slug];
+  if (!page) return { title: "Page not found", robots: { index: false, follow: true } };
+  return {
+    title: page.title,
+    description: `${page.title} — GMG Store Pakistan. Find information about shopping, orders and customer support.`,
+    alternates: { canonical: `/info/${slug}` },
+  };
 }
 
 export default async function InfoPage({ params }: { params: Promise<{ slug: string }> }) {
