@@ -11,7 +11,7 @@ export const NAV_LINKS = [
 ];
 
 // TODO: replace with the client's real details. Empty social links are hidden.
-export const CONTACT = { email: "support@yourstore.example", phone: "+92 300 0000000", address: "Pakistan" };
+export const CONTACT = { email: "gmgcomunication45@gmail.com", phone: "+92 326 3021562", address: "Shop no 1, Qasim, Kainat plaza, chowk, near al fajr dairy, Citizen Colony Sachalabad Citizen Colony Qasimabad, Hyderabad, 71000, Pakistan" };
 export const SOCIAL = [
   { label: "Facebook", href: "" },
   { label: "Instagram", href: "" },
